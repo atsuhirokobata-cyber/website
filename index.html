@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEFAULT_HACKTIPS | Terminal</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --darkest: #0a0a0a;
+            --terminal-header: #1a1a1a;
+            --glow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        body {
+            background-color: var(--darkest);
+            color: var(--neon-green);
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Glitch Effect for the Name */
+        .glitch {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: var(--glow);
+            margin-bottom: 10px;
+        }
+
+        .glitch::before, .glitch::after {
+            content: "DEFAULT_HACKTIPS";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch:hover::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(62px, 9999px, 42px, 0); }
+            /* ... simple glitch movement ... */
+            100% { clip: rect(10px, 9999px, 85px, 0); }
+        }
+
+        .terminal {
+            width: 100%;
+            max-width: 900px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .bar {
+            background: var(--terminal-header);
+            padding: 10px 15px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #333;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .console-body {
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .cmd-line { margin-bottom: 15px; }
+        .prompt { color: #fff; margin-right: 10px; }
+        
+        .cta-box {
+            margin-top: 40px;
+            border: 1px solid var(--neon-green);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .cta-box:hover {
+            background: rgba(0, 255, 65, 0.05);
+            box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        .btn {
+            background: var(--neon-green);
+            color: #000;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: 900;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 65, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 10;
+            pointer-events: none;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--neon-green);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--neon-green); } }
+    </style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <div class="terminal">
+        <div class="bar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span style="font-size: 12px; color: #666; margin-left: 10px;">root@DEFAULT_HACKTIPS:~</span>
+        </div>
+
+        <div class="console-body">
+            <div class="glitch">DEFAULT_HACKTIPS</div>
+            
+            <div class="cmd-line">
+                <span class="prompt">#</span> <span class="typewriter">Initializing exploit tutorials... DONE.</span>
+            </div>
+
+            <p style="color: #888;">// Exploring the vulnerabilities others miss.</p>
+            <p>Practical guides on security, penetration testing, and exploiting "default" configurations. Stay curious, stay ethical, and keep hacking.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px;">
+                <div style="font-size: 0.8rem; border-left: 2px solid var(--neon-green); padding-left: 10px;">
+                    [01] SYSTEM VULNS<br>
+                    [02] NETWORK SECURITY<br>
+                    [03] BYPASS TECHNIQUES
+                </div>
+                <div style="font-size: 0.8rem; border-left: 2px solid var(--neon-green); padding-left: 10px;">
+                    [04] OSINT SECRETS<br>
+                    [05] HARDWARE HACKS<br>
+                    [06] CRYPTO ANALYSIS
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <p>Establishing secure connection to YouTube...</p>
+                <a href="https://www.youtube.com/@DEFAULT_HACKTIPS?sub_confirmation=1" class="btn" target="_blank">EXECUTE_SUBSCRIBE</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
